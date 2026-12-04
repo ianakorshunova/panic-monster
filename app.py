@@ -10,17 +10,18 @@ import streamlit as st
 
 from sqlalchemy import create_engine, text
 
-DATABASE_URL = st.secrets["NEON_DATABASE_URL"]
-
-engine = create_engine(
-    DATABASE_URL,
-    pool_pre_ping=True,
-)
 
 st.set_page_config(
     page_title="Panic Monster",
     page_icon="👾",
     layout="centered",
+)
+
+DATABASE_URL = st.secrets["NEON_DATABASE_URL"]
+
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
 )
 
 def load_css(file_path: str) -> None:
@@ -124,6 +125,10 @@ def check_password() -> bool:
 
         st.caption(
             "A tiny self-help tool for grounding, journaling, and small next steps."
+        )
+        st.caption(
+            "🔒 Private application for personal use only. "
+            "Public registration is not available."
         )
 
     return False
